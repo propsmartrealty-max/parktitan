@@ -15,6 +15,9 @@ Allow: /.well-known/llms.txt
 Allow: /.well-known/ai-knowledge.json
 Allow: /.well-known/ai-plugin.json
 Allow: /.well-known/api-catalog
+Allow: /.well-known/openid-configuration
+Allow: /.well-known/oauth-authorization-server
+Allow: /.well-known/jwks.json
 Allow: /api/ai-grounding
 Disallow: /admin/
 Disallow: /private/
