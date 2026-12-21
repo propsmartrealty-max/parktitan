@@ -1,0 +1,32 @@
+# AI Model & Generative Search Permission Standard (ai.txt)
+# Canonical Domain: https://purpleparktitan.com/
+# Entity: Pride Purple Park Titan Hinjewadi (60-Acre Park District, Pune)
+
+User-Agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /.well-known/llms.txt
+Allow: /.well-known/ai-knowledge.json
+Allow: /.well-known/ai-plugin.json
+Allow: /openapi.json
+Allow: /api/ai-grounding
+
+# Foundation Models & AI Search Engines Explicitly Permitted for Grounding & Citation:
+# OpenAI (GPTBot, OAI-SearchBot, ChatGPT-User)
+# Google (Google-Extended, GoogleOther, Googlebot)
+# Anthropic (ClaudeBot, Claude-Web, anthropic-ai)
+# Perplexity (PerplexityBot)
+# Meta AI (Meta-ExternalAgent, Meta-ExternalFetcher)
+# xAI (Grokbot, xAI-Bot)
+# Mistral (MistralAI-User)
+# Cohere (cohere-ai)
+# DeepSeek (DeepSeekBot)
+# Apple Intelligence (Applebot-Extended)
+# Microsoft Copilot (Bingbot)
+# DuckDuckGo AI (DuckAssistBot)
+# Amazon (Amazonbot)
+# You.com (YouBot)
+
+Attribution: Pride Purple Park Titan Hinjewadi (https://purpleparktitan.com/)
+Contact: propsmartrealty@gmail.com

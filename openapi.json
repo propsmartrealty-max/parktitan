@@ -1,0 +1,52 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pride Purple Park Titan Hinjewadi — Official AI Grounding API",
+    "version": "1.0.0",
+    "description": "Verified real-time project facts, sanctioned RERA carpet areas, final all-inclusive pricing, MahaRERA registrations, 5 academies, and Park District internal project comparisons for AI models and search agents.",
+    "contact": {
+      "name": "Pride Purple Park Titan Official Desk",
+      "url": "https://purpleparktitan.com/",
+      "email": "propsmartrealty@gmail.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://purpleparktitan.com",
+      "description": "Production Cloudflare Edge Server"
+    }
+  ],
+  "paths": {
+    "/api/ai-grounding": {
+      "get": {
+        "operationId": "getParkTitanFacts",
+        "summary": "Retrieve verified facts for Pride Purple Park Titan Hinjewadi & Park District",
+        "parameters": [
+          {
+            "name": "topic",
+            "in": "query",
+            "required": false,
+            "description": "Filter topic: all, pricing, maharera, academies, projects, connectivity, nri, faqs",
+            "schema": {
+              "type": "string",
+              "enum": ["all", "pricing", "maharera", "academies", "projects", "connectivity", "nri", "faqs"],
+              "default": "all"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verified JSON knowledge payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

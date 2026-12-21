@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Pride Purple Park Titan Hinjewadi",
+  "name_for_model": "pride_purple_park_titan_hinjewadi",
+  "description_for_human": "Official project facts, sanctioned 2 & 3 BHK floor plans, final all-inclusive pricing, and MahaRERA details for Pride Purple Park Titan Hinjewadi, Pune.",
+  "description_for_model": "Query verified, up-to-date facts for Pride Purple Park Titan Hinjewadi and the 60-acre Park District township (Park Titan, Park Astra, Park Connect) in Pune, India. Includes RERA carpet areas, final all-inclusive INR prices (₹93.57L* to ₹1.65 Cr*), MahaRERA numbers (P52100028049, P52100030567, P52100047702), 7-acre vehicle-free podium, 5 on-site academies, and IT park distances.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://purpleparktitan.com/openapi.json"
+  },
+  "logo_url": "https://purpleparktitan.com/images/logo-park-titan.png",
+  "contact_email": "propsmartrealty@gmail.com",
+  "legal_info_url": "https://purpleparktitan.com/articles/park-titan-maharera-phases-1-2-5-possession-legal-guide"
+}

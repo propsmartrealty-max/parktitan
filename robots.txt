@@ -8,8 +8,12 @@ Allow: /
 Allow: /manifest.json
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai.txt
+Allow: /openapi.json
 Allow: /.well-known/llms.txt
 Allow: /.well-known/ai-knowledge.json
+Allow: /.well-known/ai-plugin.json
+Allow: /api/ai-grounding
 Disallow: /admin/
 Disallow: /private/
 
@@ -99,6 +103,24 @@ User-agent: MistralAI-User
 Allow: /
 
 User-agent: YouBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Grokbot
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: AI2Bot
 Allow: /
 
 # ByteDance / TikTok AI Search
