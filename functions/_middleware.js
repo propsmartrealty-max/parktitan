@@ -142,6 +142,10 @@ export async function onRequest(context) {
     mdHeaders.set('Cache-Control', 'public, max-age=3600, stale-while-revalidate=86400');
     mdHeaders.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
     mdHeaders.set('X-Content-Type-Options', 'nosniff');
+    mdHeaders.append('Link', '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"');
+    mdHeaders.append('Link', '</openapi.json>; rel="service-desc"; type="application/openapi+json"');
+    mdHeaders.append('Link', '</llms-full.txt>; rel="service-doc"; type="text/plain"');
+    mdHeaders.append('Link', '</.well-known/ai-knowledge.json>; rel="describedby"; type="application/json"');
     mdHeaders.set('Server-Timing', `cf-edge;dur=${Date.now() - startTime}`);
 
     return new Response(markdown, {
@@ -160,6 +164,10 @@ export async function onRequest(context) {
   newHeaders.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self), interest-cohort=()');
   if (contentType.includes('text/html')) {
     newHeaders.set('Vary', 'Accept');
+    newHeaders.append('Link', '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"');
+    newHeaders.append('Link', '</openapi.json>; rel="service-desc"; type="application/openapi+json"');
+    newHeaders.append('Link', '</llms-full.txt>; rel="service-doc"; type="text/plain"');
+    newHeaders.append('Link', '</.well-known/ai-knowledge.json>; rel="describedby"; type="application/json"');
   }
   newHeaders.set('Cloudflare-CDN-Cache-Control', 'max-age=604800, stale-while-revalidate=86400, stale-if-error=604800');
   newHeaders.set('Server-Timing', `cf-edge;dur=${Date.now() - startTime}`);
