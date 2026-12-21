@@ -1,4 +1,4 @@
-# Authentication & Access Policy — Pride Purple Park Titan Hinjewadi
+# Auth.md — Pride Purple Park Titan Hinjewadi
 
 ## Public Read-Only AI & Discovery Endpoints (No Auth Required)
 - `GET https://purpleparktitan.com/api/ai-grounding` — Structured JSON project knowledge graph
