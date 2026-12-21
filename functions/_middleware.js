@@ -128,8 +128,8 @@ export async function onRequest(context) {
   const response = await context.next();
   const contentType = (response.headers.get('content-type') || '').toLowerCase();
 
-  // 3. Markdown for Agents Content Negotiation
-  if (wantsMarkdown && contentType.includes('text/html') && context.request.method === 'GET') {
+  // 3. Markdown for Agents Content Negotiation (supports GET and HEAD)
+  if (wantsMarkdown && contentType.includes('text/html') && (context.request.method === 'GET' || context.request.method === 'HEAD')) {
     const html = await response.text();
     const markdown = htmlToMarkdown(html, url.toString());
     const estimatedTokens = Math.max(1, Math.ceil(markdown.length / 4));
