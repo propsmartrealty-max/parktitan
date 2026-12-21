@@ -47,6 +47,36 @@
           }
         }
       }
+    },
+    "/api/ai-assistant": {
+      "post": {
+        "operationId": "askParkTitanAssistant",
+        "summary": "Ask the Gemini 2.5 Flash grounded property concierge about Pride Purple Park Titan Hinjewadi",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": { "type": "string" }
+                },
+                "required": ["question"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Grounded AI Concierge reply",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
