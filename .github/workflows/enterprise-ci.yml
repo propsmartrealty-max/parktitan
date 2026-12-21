@@ -1,0 +1,71 @@
+name: Enterprise Integrity & Zero-Error Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-enterprise-infra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate Edge Workers & Service Worker JS Syntax
+        run: |
+          node --check sw.js
+          node --check functions/_middleware.js
+          node --check functions/api/submit-lead.js
+          node --check functions/api/ai-grounding.js
+          node --check functions/api/ai-assistant.js
+          node --check functions/.well-known/api-catalog.js
+          node --check functions/.well-known/oauth-authorization-server.js
+          node --check functions/.well-known/openid-configuration.js
+          node --check functions/.well-known/oauth-protected-resource.js
+
+      - name: Validate JSON, XML Sitemaps, JSON-LD & Policy Compliance
+        run: |
+          python3 - << 'EOF'
+          import glob, json, re, xml.etree.ElementTree as ET
+
+          for jf in [
+              "manifest.json", "openapi.json", "_routes.json",
+              ".well-known/ai-knowledge.json", ".well-known/ai-plugin.json",
+              ".well-known/agent-card.json", ".well-known/jwks.json",
+              ".well-known/mcp/server-card.json", ".well-known/agent-skills/index.json"
+          ]:
+              json.load(open(jf, encoding="utf-8"))
+
+          for xf in ["sitemap.xml"] + sorted(glob.glob("sitemaps/*.xml")):
+              ET.parse(xf)
+
+          html_files = (
+              ["index.html", "404.html", "directory/index.html"]
+              + sorted(glob.glob("projects/*.html"))
+              + sorted(glob.glob("articles/*.html"))
+              + sorted(glob.glob("web-stories/*.html"))
+          )
+          for hf in html_files:
+              txt = open(hf, encoding="utf-8").read()
+              for m in re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', txt):
+                  json.loads(m)
+              assert "agreement value" not in txt.lower(), f"Violation in {hf}"
+              assert "P52100049631" not in txt, f"Stale MahaRERA in {hf}"
+              cleaned = (
+                  txt.replace("tel:7744009295", "")
+                     .replace("wa.me/917744009295", "")
+                     .replace("+91-7744009295", "")
+                     .replace("+91 7744009295", "")
+                     .replace("phone=917744009295", "")
+              )
+              assert "7744009295" not in re.sub(r"<script[\s\S]*?</script>", "", cleaned), f"Raw phone in {hf}"
+
+          print(f"Enterprise Gate Passed: {len(html_files)} HTML files, 9 JSON files, 5 XML sitemaps, 9 JS modules.")
+          EOF

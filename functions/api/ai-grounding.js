@@ -70,6 +70,29 @@ const KNOWLEDGE_BASE = {
   ]
 };
 
+export async function onRequestOptions() {
+  return new Response(null, {
+    status: 204,
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Accept"
+    }
+  });
+}
+
+export async function onRequestHead() {
+  return new Response(null, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      "X-Robots-Tag": "all"
+    }
+  });
+}
+
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const topic = (url.searchParams.get("topic") || "all").toLowerCase();

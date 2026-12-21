@@ -1,10 +1,12 @@
-const CACHE_NAME = 'parktitan-v2';
+const CACHE_NAME = 'parktitan-v3';
 const PRECACHE_URLS = [
   '/',
   '/manifest.json',
   '/images/logo-park-titan.png',
   '/favicon.svg',
   '/favicon.ico',
+  '/projects/',
+  '/projects/park-titan-hinjewadi',
   '/directory/',
   '/articles/',
   '/404.html'
