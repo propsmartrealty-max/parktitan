@@ -4,6 +4,7 @@
 # ==============================================================
 
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 Allow: /manifest.json
 Allow: /llms.txt
