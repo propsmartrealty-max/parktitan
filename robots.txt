@@ -18,7 +18,11 @@ Allow: /.well-known/agent-card.json
 Allow: /.well-known/api-catalog
 Allow: /.well-known/openid-configuration
 Allow: /.well-known/oauth-authorization-server
+Allow: /.well-known/oauth-protected-resource
+Allow: /.well-known/mcp/server-card.json
+Allow: /.well-known/agent-skills/index.json
 Allow: /.well-known/jwks.json
+Allow: /auth.md
 Allow: /api/ai-grounding
 Disallow: /admin/
 Disallow: /private/

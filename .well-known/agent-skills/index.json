@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "skills": [
+    {
+      "name": "park-titan-grounding",
+      "description": "Query verified Pride Purple Park Titan Hinjewadi pricing, RERA carpet areas, MahaRERA phases, 7-acre podium, 5 academies, and IT commute data.",
+      "url": "https://purpleparktitan.com/llms-full.txt",
+      "type": "text/plain"
+    },
+    {
+      "name": "park-titan-openapi",
+      "description": "OpenAPI 3.1 specification for /api/ai-grounding and /api/ai-assistant.",
+      "url": "https://purpleparktitan.com/openapi.json",
+      "type": "application/openapi+json"
+    }
+  ]
+}

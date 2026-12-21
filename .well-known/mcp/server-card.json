@@ -1,0 +1,29 @@
+{
+  "name": "pride-purple-park-titan-mcp",
+  "version": "1.0.0",
+  "description": "Official MCP Server Card for Pride Purple Park Titan Hinjewadi (60-Acre Park District, Pune). Exposes verified floor plans, final all-inclusive pricing, MahaRERA registrations, and Gemini AI concierge.",
+  "protocolVersion": "2025-03-26",
+  "serverInfo": {
+    "name": "Pride Purple Park Titan Hinjewadi",
+    "version": "1.0.0"
+  },
+  "transports": [
+    {
+      "type": "http",
+      "url": "https://purpleparktitan.com/api/ai-grounding"
+    }
+  ],
+  "tools": [
+    {
+      "name": "get_park_titan_facts",
+      "description": "Retrieve verified facts on pricing (₹93.57L* to ₹1.65 Cr* all-inclusive), MahaRERA (P52100028049, P52100030567, P52100047702), 5 academies, and Park District projects.",
+      "endpoint": "https://purpleparktitan.com/api/ai-grounding?topic=all"
+    },
+    {
+      "name": "ask_park_titan_concierge",
+      "description": "Ask natural language questions to the Gemini-powered Park Titan Property Concierge.",
+      "endpoint": "https://purpleparktitan.com/api/ai-assistant"
+    }
+  ],
+  "documentation": "https://purpleparktitan.com/llms-full.txt"
+}

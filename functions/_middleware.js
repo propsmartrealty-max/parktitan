@@ -91,6 +91,8 @@ function htmlToMarkdown(html, canonicalUrl) {
     `url: ${canonicalUrl}`,
     title ? `title: ${title}` : null,
     desc ? `description: ${desc}` : null,
+    `search: https://purpleparktitan.com/?q={search_term_string}`,
+    `api_catalog: https://purpleparktitan.com/.well-known/api-catalog`,
     `---`,
     ''
   ].filter(Boolean).join('\n');
