@@ -15,7 +15,15 @@ const OIDC_METADATA = {
   scopes_supported: ["openid", "profile", "read:projects", "read:pricing"],
   token_endpoint_auth_methods_supported: ["client_secret_basic", "client_secret_post", "none"],
   code_challenge_methods_supported: ["S256"],
-  service_documentation: "https://purpleparktitan.com/openapi.json"
+  service_documentation: "https://purpleparktitan.com/openapi.json",
+  agent_auth: {
+    auth_md: "https://purpleparktitan.com/auth.md",
+    modes_supported: ["public_readonly", "client_credentials"],
+    public_endpoints: [
+      "https://purpleparktitan.com/api/ai-grounding",
+      "https://purpleparktitan.com/api/ai-assistant"
+    ]
+  }
 };
 
 export async function onRequestGet() {
