@@ -1,0 +1,60 @@
+{
+  "name": "Pride Purple Park Titan Hinjewadi AI Concierge",
+  "version": "1.0.0",
+  "description": "Official A2A-compatible property intelligence and buyer concierge agent for Pride Purple Park Titan Hinjewadi and the 60-acre Park District integrated township in Pune, India.",
+  "url": "https://purpleparktitan.com/api/ai-assistant",
+  "provider": {
+    "organization": "Pride Purple Group",
+    "url": "https://purpleparktitan.com/"
+  },
+  "documentationUrl": "https://purpleparktitan.com/llms-full.txt",
+  "supportedInterfaces": [
+    {
+      "url": "https://purpleparktitan.com/api/ai-assistant",
+      "protocolBinding": "HTTP+JSON",
+      "transport": "HTTP+JSON"
+    },
+    {
+      "url": "https://purpleparktitan.com/api/ai-grounding",
+      "protocolBinding": "HTTP+JSON",
+      "transport": "HTTP+JSON"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "park-titan-pricing",
+      "name": "All-Inclusive Pricing & Floor Plans",
+      "description": "Provides RERA-certified carpet areas (726.44 to 1,212.22 sq.ft.) and final all-inclusive INR pricing (₹93,57,088* to ₹1,64,69,830*) for 2 & 3 RLK homes at Pride Purple Park Titan Hinjewadi.",
+      "tags": ["pricing", "floor-plans", "2bhk", "3bhk"],
+      "examples": ["What is the final all-inclusive price of 2 RLK Optima?"]
+    },
+    {
+      "id": "park-titan-maharera",
+      "name": "MahaRERA & Legal Compliance",
+      "description": "Verifies statutory MahaRERA registrations (Phase 1: P52100028049, Phase 2: P52100030567, Phase 5: P52100047702), 10-stage CLP milestones, and SBI/HDFC/ICICI/Axis/BOB home loan approvals.",
+      "tags": ["maharera", "legal", "home-loan"],
+      "examples": ["What are the MahaRERA numbers for Park Titan Hinjewadi?"]
+    },
+    {
+      "id": "park-district-projects",
+      "name": "60-Acre Park District Township Guide",
+      "description": "Explains internal Pride Purple Hinjewadi projects (Park Titan, Park Astra, Park Connect), the 7-acre vehicle-free podium, and 5 on-site national academies.",
+      "tags": ["park-district", "park-astra", "park-connect", "academies"],
+      "examples": ["Compare Park Titan, Park Astra, and Park Connect in Hinjewadi."]
+    },
+    {
+      "id": "hinjewadi-connectivity",
+      "name": "IT Corridor & Metro Line 3 Connectivity",
+      "description": "Provides exact distances and drive times from Park Titan to Wipro Circle (0.8 km), PMRDA Metro Line 3 (1.0 km), Infosys Phase 1 (1.5 km), and TCS Sahyadri Park.",
+      "tags": ["connectivity", "metro-line-3", "it-parks"],
+      "examples": ["How far is Park Titan from Wipro Circle and Metro Line 3?"]
+    }
+  ]
+}
