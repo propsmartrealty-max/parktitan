@@ -7,7 +7,9 @@ User-agent: *
 Allow: /
 Allow: /manifest.json
 Allow: /llms.txt
+Allow: /llms-full.txt
 Allow: /.well-known/llms.txt
+Allow: /.well-known/ai-knowledge.json
 Disallow: /admin/
 Disallow: /private/
 
@@ -33,6 +35,10 @@ User-agent: Google-InspectionTool
 Allow: /
 
 User-agent: GoogleOther
+Allow: /
+
+# Google Gemini & AI Overviews
+User-agent: Google-Extended
 Allow: /
 
 # Microsoft Bing, Yahoo & Copilot (Unthrottled)
@@ -74,6 +80,25 @@ User-agent: Claude-Web
 Allow: /
 
 User-agent: anthropic-ai
+Allow: /
+
+# Meta AI, DuckDuckGo AI, Amazon, Mistral & You.com Search
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: YouBot
 Allow: /
 
 # ByteDance / TikTok AI Search

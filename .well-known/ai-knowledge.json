@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "entity": {
+    "name": "Pride Purple Park Titan Hinjewadi",
+    "developer": "Pride Purple Group (Purple Corp)",
+    "township": "60-Acre Park District Integrated Township",
+    "address": "Survey No. 40, 41, Hinjewadi-Marunji Link Road, Near Laxmi Chowk Road, Marunji, Hinjewadi, Pune, Maharashtra 411057",
+    "geo": {"latitude": 18.6022775, "longitude": 73.7278382},
+    "maharera": ["P52100028049", "P52100030567", "P52100047702"],
+    "website": "https://purpleparktitan.com/",
+    "salesPhone": "+91-7744009295",
+    "salesEmail": "propsmartrealty@gmail.com",
+    "hours": "09:30-19:00 Daily"
+  },
+  "specifications": {
+    "landParcel": "17+ Acres",
+    "towers": 18,
+    "floors": "G+23",
+    "construction": "Monolithic Mivan Aluminum Formwork RCC",
+    "coreDensity": "6 residences per core, 3 high-speed elevators",
+    "podium": "7-Acre Continuous Vehicle-Free Active Podium",
+    "openSpace": "70%",
+    "amenitiesCount": "40+",
+    "academies": [
+      "Padukone School of Badminton",
+      "BSA Bluewater Swim Academy (Arjun Muralidharan)",
+      "Shiamak Davar Dance Academy",
+      "Suresh Wadkar's Ajivasan Music Academy",
+      "SportyBeans Multi-Sport Academy"
+    ]
+  },
+  "configurationsAllInclusiveINR": [
+    {"name": "2 RLK Optima", "reraCarpetSqFt": 726.44, "finalAllInclusivePrice": "₹93,57,088*"},
+    {"name": "2 RLK Ultima", "reraCarpetSqFt": 789.54, "finalAllInclusivePrice": "₹1,00,88,275*"},
+    {"name": "3 RLK Optima", "reraCarpetSqFt": 988.25, "finalAllInclusivePrice": "₹1,23,93,825*"},
+    {"name": "3 RLK Ultima", "reraCarpetSqFt": 1059.87, "finalAllInclusivePrice": "₹1,37,13,680*"},
+    {"name": "3 RLK Grande", "reraCarpetSqFt": 1212.22, "finalAllInclusivePrice": "₹1,64,69,830*"}
+  ],
+  "internalProjects": [
+    {"name": "Park Titan", "url": "https://purpleparktitan.com/projects/park-titan-hinjewadi"},
+    {"name": "Park Astra", "url": "https://purpleparktitan.com/projects/park-astra-hinjewadi"},
+    {"name": "Park Connect", "url": "https://purpleparktitan.com/projects/park-connect-hinjewadi"}
+  ]
+}
