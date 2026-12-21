@@ -59,33 +59,44 @@ export async function onRequestPost(context) {
       });
     }
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-    const geminiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-        contents: [{ role: "user", parts: [{ text: question }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 450 }
-      })
-    });
+    const models = ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3.1-flash-lite-preview", "gemini-3-flash-preview"];
+    let reply = null;
+    let usedModel = null;
+    let lastError = null;
 
-    const data = await geminiRes.json();
-    if (!geminiRes.ok) {
+    for (const model of models) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const geminiRes = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+          contents: [{ role: "user", parts: [{ text: question }] }],
+          generationConfig: { temperature: 0.2, maxOutputTokens: 450 }
+        })
+      });
+      const data = await geminiRes.json();
+      if (geminiRes.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+        reply = data.candidates[0].content.parts[0].text;
+        usedModel = model;
+        break;
+      }
+      lastError = data?.error?.message || `HTTP ${geminiRes.status}`;
+    }
+
+    if (!reply) {
       return new Response(JSON.stringify({
         success: false,
-        error: data.error?.message || "Gemini API error"
+        error: lastError || "All Gemini models momentarily busy"
       }), {
-        status: 502,
+        status: 503,
         headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
       });
     }
 
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Please connect with our Official Sales Desk for detailed assistance.";
-
     return new Response(JSON.stringify({
       success: true,
-      model: "gemini-2.5-flash",
+      model: usedModel,
       reply,
       source: "https://purpleparktitan.com/"
     }), {

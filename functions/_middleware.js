@@ -119,6 +119,11 @@ export async function onRequest(context) {
   const accept = (context.request.headers.get('accept') || '').toLowerCase();
   const wantsMarkdown = accept.includes('text/markdown');
 
+  // Skip middleware wrapping for /api/* serverless endpoints
+  if (url.pathname.startsWith('/api/')) {
+    return await context.next();
+  }
+
   // 2. Execute downstream request handler
   const response = await context.next();
   const contentType = (response.headers.get('content-type') || '').toLowerCase();
